@@ -197,7 +197,7 @@ viral-structure-workbench/
 ## 贡献
 
 欢迎 Issue / PR。新增一个能力模块只需两个文件（`manifest.json` + `plugin.py`），
-不用改网关代码，详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 `gateway/模块接入规范.md`。
+不用改网关代码，详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 `gateway/MODULE_GUIDE.md`。
 
 ## 合规与致谢
 

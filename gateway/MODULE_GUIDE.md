@@ -1,4 +1,4 @@
-# 模块接入规范（给队友）
+# 模块接入规范（给协作者）
 
 > 目标：任何人写完自己的模块，**不用改网关代码**，它就会自动出现在左侧列表里。
 
@@ -136,7 +136,7 @@ python run_all.py
 
 # 只启动你自己的模块（8790 端口）
 python modules/comment_intent/start.py
-# 或者双击模块目录里的 启动本模块.bat
+# 或者双击模块目录里的 run_module.bat
 
 # 列出所有模块
 curl http://127.0.0.1:8787/api/modules
@@ -153,7 +153,7 @@ curl -F "file=@test.jpg" http://127.0.0.1:8787/api/modules/comment_intent/run
 
 ```
 modules\module_1_video_deconstruct\start.py
-modules\module_1_video_deconstruct\启动本模块.bat
+modules\module_1_video_deconstruct\run_module.bat
 ```
 
 它会读你自己目录里的 `manifest.json`，取 `id`，然后只加载你一个模块，

@@ -27,7 +27,7 @@ modules/your_module/
 └── plugin.py       # 提供 handle(payload) -> 统一响应包
 ```
 
-网关启动时扫描 `modules/*/manifest.json` 自动挂载。规范细节见 `gateway/模块接入规范.md`，
+网关启动时扫描 `modules/*/manifest.json` 自动挂载。规范细节见 `gateway/MODULE_GUIDE.md`，
 可直接复制 `gateway/_template/` 作为骨架。
 
 ### 统一响应包
