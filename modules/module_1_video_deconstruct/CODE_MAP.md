@@ -24,12 +24,12 @@ default-workspace\                          ← PyCharm 打开的项目根
 │   ├── settings.py                 模型配置读写 + 连通性测试
 │   ├── multipart.py                文件上传解析
 │   ├── planned.json                待接入模块（现在是空的）
-│   └── 模块接入规范.md              给队友看的接入文档
+│   └── MODULE_GUIDE.md              给协作者看的接入文档
 └── modules\
     └── module_1_video_deconstruct\   ← 模块 1 的全部代码
         ├── manifest.json             模块名片（网关靠它认识这个模块）
         ├── start.py          45 行   ★本模块自己的启动接口（只跑自己，端口 8790）
-        ├── 启动本模块.bat               双击等价于 start.py
+        ├── run_module.bat               双击等价于 start.py
         ├── plugin.py         43 行  ★网关适配器（视频文件 → 拆解 → HTML）
         ├── api.py           193 行   ★对外接口（别人接你的模块只认这个）
         ├── pipeline.py       90 行   ★主流程编排（从头到尾串一遍）
