@@ -186,8 +186,9 @@ viral-structure-workbench/
 │   └── video_frame/                  独立交付件：视频抽帧与解析
 ├── docs/                         架构图、流程图、设计说明、测试证据
 ├── samples/                      三份成品报告 + 结果 JSON（无需环境即可查看）
-├── data-schema/                  榜单字段说明、数据来源清单
+├── data-schema/                  字段说明、数据来源清单、脱敏样例
 ├── docker/                       容器启动入口
+├── start.bat                     Windows 双击启动
 ├── run_all.py                    一键启动
 └── requirements.txt
 ```

@@ -1,0 +1,18 @@
+{
+  "说明": "导入榜单表时支持的列名（大小写不敏感，支持同义词）",
+  "字段": {
+    "aweme_id": "视频 ID，19 位数字（别名 awemeid / id）",
+    "desc": "文案 / 标题（别名 title / 文案 / content）",
+    "liked_count": "点赞数（别名 digg_count / 点赞）",
+    "comment_count": "评论数",
+    "create_time": "发布时间，支持时间戳或 2026-10-21 这种文本",
+    "aweme_url": "视频链接；缺失时按 aweme_id 自动拼 douyin.com/video/<id>"
+  },
+  "支持格式": [
+    "csv",
+    "xlsx",
+    "xls",
+    "json"
+  ],
+  "样例": "见同目录 hits_样例_脱敏.csv"
+}
