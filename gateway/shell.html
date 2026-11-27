@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爆款结构工作台</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --text:#161823; --sub:#6b7280; --line:#e8eaef;
+    --red:#fe2c55; --red-soft:#fff1f4; --green:#0aa06e;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 22px rgba(16,24,40,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;height:100vh;display:flex;overflow:hidden}
+
+  /* ---------- 左侧 ---------- */
+  aside{width:268px;flex:0 0 268px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:9px;padding:18px 18px 14px;font-weight:800;font-size:15px}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--red),#ff7a90);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+  .nav{flex:1;overflow:auto;padding:0 10px 12px}
+  .group{font-size:11px;color:var(--sub);padding:12px 10px 6px;letter-spacing:.4px}
+  .item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px;transition:.14s;margin-bottom:2px}
+  .item:hover{background:var(--bg)}
+  .item.on{background:var(--red-soft);color:var(--red);font-weight:700}
+  .item .ico{width:20px;text-align:center;font-size:14px}
+  .item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .st{font-size:10px;padding:1px 5px;border-radius:4px;background:#f0f2f5;color:var(--sub);font-weight:500}
+  .item.off{opacity:.5;cursor:not-allowed}
+  .item.off:hover{background:transparent}
+
+  .sidefoot{border-top:1px solid var(--line);padding:12px 16px;font-size:11.5px;color:var(--sub)}
+  .sidefoot b{color:var(--text)}
+
+  /* ---------- 右侧 ---------- */
+  main{flex:1;overflow:auto;padding:24px 28px 60px}
+  .head h1{font-size:19px;letter-spacing:-.3px;margin-bottom:5px}
+  .head p{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--red-soft);color:#8a4b58;margin-left:8px;vertical-align:middle}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}
+
+  .drop{border:2px dashed #d9dde5;border-radius:12px;padding:30px 18px;text-align:center;transition:.16s;cursor:pointer;background:#fafbfc}
+  .drop:hover,.drop.over{border-color:var(--red);background:var(--red-soft)}
+  .drop.has{border-style:solid;border-color:var(--green);background:#f2fdf8}
+  .drop .ico{font-size:30px;margin-bottom:7px}
+  .drop .t{font-size:13.5px;font-weight:600}
+  .drop .s{font-size:11.5px;color:var(--sub);margin-top:4px}
+  .drop.has .t{color:var(--green)}
+
+  textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:13px;font-family:inherit;outline:none;resize:vertical}
+  textarea:focus{border-color:var(--red)}
+
+  .fields{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;align-items:center}
+  .f{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
+  .f input[type=checkbox]{accent-color:var(--red);width:15px;height:15px}
+
+  .btn{height:42px;border:none;border-radius:10px;padding:0 20px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--text);height:34px;font-size:12.5px;font-weight:600;padding:0 14px}
+  .btn.ghost:hover{background:var(--bg)}
+
+  .status{display:none;margin-top:14px;font-size:12.5px;color:var(--sub)}
+  .status.show{display:block}
+  .bar{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;width:30%;background:var(--red);animation:slide 1.1s infinite}
+  @keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
+  .err{display:none;margin-top:14px;background:#fff2f0;border:1px solid #ffd7d1;color:#b42318;padding:11px 13px;border-radius:10px;font-size:12.5px}
+  .err.show{display:block}
+
+  .arts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .art{font-size:11.5px;background:#eafaf3;border:1px solid #c9efe0;color:#0a6b4a;padding:5px 10px;border-radius:8px}
+
+  /* ---------- 报告样式（与模块 1 一致） ---------- */
+  .rp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .rp-stat{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .rp-stat .k{font-size:10.5px;color:var(--sub);margin-bottom:2px}
+  .rp-stat .v{font-size:17px;font-weight:800}
+  .rp-warn{background:#fff8e6;border:1px solid #ffe2a8;color:#8a6100;font-size:12px;padding:10px 13px;border-radius:9px;margin-bottom:14px;line-height:1.6}
+  .rp-template{font-size:12.5px;color:var(--sub);margin-bottom:16px}
+  .rp-template b{color:var(--text)}
+  .rp-sec{font-size:12.5px;font-weight:800;margin:20px 0 9px;padding-left:9px;border-left:3px solid var(--red)}
+  .rp-timeline{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  .rp-tl-seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:10.5px;font-weight:700;overflow:hidden;white-space:nowrap}
+  .rp-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .rp-table th{background:#fafbfc;color:var(--sub);font-weight:600;font-size:11px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .rp-table td{padding:8px 10px;border-bottom:1px solid #f1f3f7;vertical-align:top;line-height:1.5}
+  .rp-table tr:last-child td{border-bottom:none}
+  .rp-table .mono{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;font-size:11.5px}
+  .rp-table .dim{color:var(--sub)}
+  .rp-table .ok{color:var(--green);font-weight:700}
+  .rp-table .mid{color:#c47f00;font-weight:700}
+  .rp-table .bad{color:#b42318;font-weight:700}
+  .rp-pill{display:inline-block;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px}
+  .rp-frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .rp-frame{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .rp-frame .t{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;padding:5px 8px;background:#fafbfc;border-bottom:1px solid var(--line)}
+  .rp-frame img{display:block;width:100%;height:auto}
+  .rp-frame-empty{padding:26px 8px;text-align:center;color:var(--sub);font-size:11px}
+  .rp-score{display:flex;align-items:baseline;gap:8px;margin-bottom:11px}
+  .rp-score b{font-size:30px;letter-spacing:-1px}
+  .rp-score span{font-size:12px;color:var(--sub)}
+  .rp-list{margin:0;padding-left:17px;font-size:12.5px;line-height:1.8}
+  .rp-list.dim{color:var(--sub)}
+  .rp-foot{margin-top:22px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub)}
+
+  .empty{padding:50px 10px;text-align:center;color:var(--sub);font-size:13px}
+  .empty .big{font-size:34px;margin-bottom:10px;opacity:.6}
+
+  /* ---------- 模型配置 ---------- */
+  .chatBtn{width:100%;height:36px;border:none;border-radius:9px;margin-bottom:8px;
+           background:linear-gradient(135deg,var(--red),#ff7a90);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+  .chatBtn:hover{filter:brightness(1.05)}
+  .chatBox{display:flex;flex-direction:column;height:58vh}
+  .msgs{flex:1;overflow:auto;padding:2px;display:flex;flex-direction:column;gap:9px}
+  .m{max-width:88%;padding:9px 12px;border-radius:11px;font-size:13px;line-height:1.7;
+     white-space:pre-wrap;word-break:break-word}
+  .m.user{align-self:flex-end;background:var(--red);color:#fff}
+  .m.bot{align-self:flex-start;background:#f5f6f8;color:var(--text)}
+  .m.trace{align-self:flex-start;background:#eef7ff;color:#245a86;font-size:11.5px;padding:6px 10px;font-family:ui-monospace,monospace}
+  .chatIn{display:flex;gap:8px;margin-top:12px}
+  .chatIn input{flex:1;height:40px;border:1.5px solid var(--line);border-radius:9px;padding:0 12px;font-size:13px;outline:none}
+  .chatIn input:focus{border-color:var(--red)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .chipLabel{font-size:11.5px;color:var(--sub)}
+  .mrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);
+        border-radius:9px;background:#fafbfc;font-size:12.5px}
+  .mrow .mtitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mrow .mdigg{color:var(--red);font-weight:700;font-size:12px}
+  .mrow .msize{color:var(--sub);font-size:11.5px}
+  .chip{height:28px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:99px;
+        font-size:12px;color:var(--text);cursor:pointer;transition:.14s}
+  .chip:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+  .cfgBtn{margin-top:10px;width:100%;height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;
+          font-size:12.5px;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;position:relative}
+  .cfgBtn:hover{background:var(--bg)}
+  .cfgDot{width:7px;height:7px;border-radius:50%;background:#f0a020;display:inline-block}
+  .cfgDot.ok{background:var(--green)}
+
+  .mask{position:fixed;inset:0;background:rgba(15,18,25,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .mask.show{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:520px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+  .modal .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .modal .hd h3{font-size:15px}
+  .modal .hd button{background:var(--bg);border:none;width:30px;height:30px;border-radius:8px;cursor:pointer;color:var(--sub);font-size:15px}
+  .modal .bd{padding:18px 20px 20px}
+  .fld{margin-bottom:14px}
+  .fld label{display:block;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .fld input{width:100%;height:40px;border:1.5px solid var(--line);border-radius:9px;padding:0 12px;font-size:13px;outline:none;font-family:inherit}
+  .fld input:focus{border-color:var(--red)}
+  .fld .tip{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.6}
+  .testOut{font-size:12px;padding:9px 12px;border-radius:8px;margin-bottom:12px;display:none;line-height:1.6}
+  .testOut.show{display:block}
+  .testOut.ok{background:#eafaf3;border:1px solid #c9efe0;color:#0a6b4a}
+  .testOut.bad{background:#fff2f0;border:1px solid #ffd7d1;color:#b42318}
+  .modal .ft{display:flex;gap:10px;justify-content:flex-end}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand"><span class="dot">爆</span>爆款结构工作台</div>
+  <div class="nav" id="nav"></div>
+  <div class="sidefoot">
+    <div>已接入 <b id="readyCount">0</b> 个 ／ 共 <b id="totalCount">0</b> 个模块</div>
+    <button class="chatBtn" id="chatBtn">🤖 智能助手</button>
+    <button class="cfgBtn" id="cfgBtn">
+      <span>⚙</span> 模型配置
+      <i class="cfgDot" id="cfgDot" title="未配置"></i>
+    </button>
+  </div>
+</aside>
+
+<main>
+  <div class="head">
+    <h1 id="title">加载中…</h1>
+    <p id="desc"></p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div style="font-size:13.5px;font-weight:700;margin-bottom:4px">🤖 直接下指令</div>
+    <div style="font-size:12px;color:var(--sub);margin-bottom:12px">
+      粘贴抖音链接，或直接提问。它会自动下载视频、每 3 秒抽一帧、拆解结构、再整理成结论。
+    </div>
+    <div class="chatIn" style="margin-top:0">
+      <input id="quickInput" placeholder="例：猫粮爆款视频为什么爆 ／ 帮我拿近30天的宠物玩具并分析爆款结构">
+      <button class="btn primary" id="quickGo" style="height:40px">开始</button>
+      <button class="btn ghost" id="importBtn" style="height:40px;white-space:nowrap">＋ 导入榜单表</button>
+      <button class="btn ghost" id="dyBtn" style="height:40px;white-space:nowrap">🔐 抖音登录</button>
+    </div>
+    <div id="importTip" style="font-size:11.5px;color:var(--sub);margin-top:8px">
+      没有数据也能用：粘贴抖音链接直接拆；或导入蝉妈妈导出的 CSV / Excel，之后问品类就能自动找。
+    </div>
+    <div class="chips" id="examples">
+      <span class="chipLabel">试着说：</span>
+      <button class="chip" data-ex="猫粮爆款视频为什么爆">猫粮爆款视频为什么爆</button>
+      <button class="chip" data-ex="帮我拿近30天的宠物玩具，并分析爆款结构">近30天宠物玩具</button>
+      <button class="chip" data-ex="分析一下这条视频 https://v.douyin.com/xxxx">分析这条链接</button>
+      <button class="chip" data-ex="分析本地视频 D:\video.mp4">分析本地视频</button>
+    </div>
+    <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" hidden>
+  </div>
+
+  <div class="card" id="mediaCard" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div style="font-size:13.5px;font-weight:700">📥 已抓取的视频 <span id="mediaCount" style="font-weight:400;color:#8a8f99;font-size:12px"></span> · 点一条用你的模块拆解</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn ghost" id="mediaRefresh" style="height:30px;font-size:12px">刷新</button>
+        <button class="btn ghost" id="mediaClear" style="height:30px;font-size:12px">清除列表</button>
+        <button class="btn ghost" id="mediaUnhide" style="height:30px;font-size:12px;display:none">恢复</button>
+      </div>
+    </div>
+    <div id="mediaList" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+
+  <div class="card" id="histCard" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div style="font-size:13.5px;font-weight:700">🕘 拆解历史</div>
+      <button class="btn ghost" id="histClear" style="height:30px;font-size:12px">清空历史</button>
+    </div>
+    <div id="histList" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+
+  <div class="card" id="runCard" style="display:none">
+    <div id="inputArea"></div>
+    <div class="fields" id="fields"></div>
+    <div style="margin-top:16px">
+      <button class="btn primary" id="go" disabled>运行</button>
+      <button class="btn ghost" id="reset">重置</button>
+    </div>
+    <div class="status" id="status"><span id="statusText"></span><div class="bar"><i></i></div></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <div class="arts" id="arts"></div>
+    <div id="result" style="margin-top:14px"></div>
+  </div>
+
+  <div class="empty" id="empty"><div class="big">👈</div>从左边选一个模块开始</div>
+</main>
+
+<div class="mask" id="chatMask">
+  <div class="modal" style="max-width:660px">
+    <div class="hd">
+      <h3>🤖 智能助手</h3>
+      <button id="chatClose">✕</button>
+    </div>
+    <div class="bd">
+      <div class="chatBox">
+        <div class="msgs" id="msgs"></div>
+        <div class="chatIn">
+          <input id="chatInput" placeholder="例：分析一下这个视频的爆款结构 ／ 帮我拿近30天的宠物玩具">
+          <button class="btn primary" id="chatSend" style="height:40px">发送</button>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--sub);line-height:1.6">
+          助手会自己调工具：查蝉妈妈导出表、抽帧拆解视频。数据不足时会如实告诉你，不会编。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="cfgMask">
+  <div class="modal">
+    <div class="hd">
+      <h3>⚙ 模型配置（画面理解）</h3>
+      <button id="cfgClose">✕</button>
+    </div>
+    <div class="bd">
+      <div class="fld">
+        <label>base_url</label>
+        <input id="cfgBase" placeholder="https://ark.cn-beijing.volces.com/api/v3">
+        <div class="tip">火山方舟填上面的；通义千问填 https://dashscope.aliyuncs.com/compatible-mode/v1</div>
+      </div>
+      <div class="fld">
+        <label>model / 接入点 ID</label>
+        <input id="cfgModel" placeholder="ep-20250101-xxxxx 或 qwen-vl-max">
+        <div class="tip">火山方舟要填「推理接入点」的 ep- 开头 ID，不是模型名。
+          不确定填什么？先点「测试连接」，模型不存在时会把你这把 key 可用的模型列出来。</div>
+      </div>
+      <div class="fld">
+        <label>api_key</label>
+        <input id="cfgKey" type="password" placeholder="sk-... 或 方舟的 API Key">
+        <div class="tip" id="cfgKeyTip">已保存的 key 会显示为掩码，留空表示不修改</div>
+      </div>
+      <div class="testOut" id="cfgTest"></div>
+      <div class="ft">
+        <button class="btn ghost" id="cfgTestBtn">测试连接</button>
+        <button class="btn primary" id="cfgSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let MODULES = [];
+let current = null;
+let pickedFile = null;
+const extraFiles = {};   // 附加文件（例如字幕）
+
+init();
+
+async function init() {
+  const r = await fetch("/api/modules");
+  const j = await r.json();
+  MODULES = j.modules || [];
+  $("#readyCount").textContent = MODULES.filter(m => m.status === "ready").length;
+  $("#totalCount").textContent = MODULES.length;
+  renderNav();
+  const first = MODULES.find(m => m.status === "ready");
+  if (first) selectModule(first.id);
+}
+
+function renderNav() {
+  const groups = {};
+  MODULES.forEach(m => {
+    (groups[m.group || "其它"] = groups[m.group || "其它"] || []).push(m);
+  });
+  $("#nav").innerHTML = Object.entries(groups).map(([g, list]) => `
+    <div class="group">${g}</div>
+    ${list.map(m => `
+      <div class="item ${m.status !== "ready" ? "off" : ""}" data-id="${m.id}">
+        <span class="ico">${m.icon || "▪"}</span>
+        <span class="nm">${m.name}</span>
+        ${m.status !== "ready" ? '<span class="st">待接入</span>' : ""}
+      </div>`).join("")}
+  `).join("");
+
+  $("#nav").querySelectorAll(".item").forEach(el => {
+    el.addEventListener("click", () => {
+      if (el.classList.contains("off")) return;
+      selectModule(el.dataset.id);
+    });
+  });
+}
+
+function selectModule(id) {
+  current = MODULES.find(m => m.id === id);
+  if (!current) return;
+
+  $("#nav").querySelectorAll(".item").forEach(el =>
+    el.classList.toggle("on", el.dataset.id === id));
+
+  $("#title").innerHTML = `${current.icon || ""} ${current.name}
+    <span class="badge">模块 ${current.module_no || "-"}</span>`;
+  $("#desc").textContent = current.desc || "";
+  $("#resultCard").style.display = "none";
+  $("#arts").innerHTML = "";
+  $("#err").classList.remove("show");
+  pickedFile = null;
+  Object.keys(extraFiles).forEach(k => delete extraFiles[k]);
+
+  const inp = current.input || { type: "none", fields: [] };
+  $("#runCard").style.display = "block";
+
+  if (inp.type === "file") {
+    $("#inputArea").innerHTML = `
+      <div class="drop" id="drop">
+        <div class="ico">${current.icon || "📄"}</div>
+        <div class="t" id="dropT">点击选择，或把文件拖到这里</div>
+        <div class="s" id="dropS">${inp.hint || ""}</div>
+      </div>
+      <input type="file" id="file" accept="${inp.accept || "*"}" hidden>`;
+    bindDrop(inp.accept || "*");
+  } else if (inp.type === "text") {
+    $("#inputArea").innerHTML = `<textarea id="textInput" placeholder="${inp.hint || "在这里输入内容…"}"></textarea>`;
+  } else {
+    $("#inputArea").innerHTML = `<div class="dim" style="font-size:12.5px;color:var(--sub)">该模块无需输入，直接运行。</div>`;
+  }
+
+  renderFields(inp.fields || []);
+  updateGo();
+}
+
+function bindDrop(accept) {
+  const drop = $("#drop"), fi = $("#file");
+  drop.addEventListener("click", () => fi.click());
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => {
+    e.preventDefault(); drop.classList.remove("over");
+    if (e.dataTransfer.files.length) pickMain(e.dataTransfer.files[0]);
+  });
+  fi.addEventListener("change", () => { if (fi.files.length) pickMain(fi.files[0]); });
+}
+
+function pickMain(f) {
+  pickedFile = f;
+  $("#drop").classList.add("has");
+  $("#dropT").textContent = f.name;
+  $("#dropS").textContent = (f.size / 1024 / 1024).toFixed(1) + " MB · 已就绪";
+  updateGo();
+}
+
+function renderFields(fields) {
+  const box = $("#fields");
+  box.innerHTML = "";
+  fields.forEach(f => {
+    if (f.type === "checkbox") {
+      const el = document.createElement("label");
+      el.className = "f";
+      el.innerHTML = `<input type="checkbox" data-key="${f.key}" ${f.default ? "checked" : ""}> ${f.label}`;
+      box.appendChild(el);
+    } else if (f.type === "text") {
+      const el = document.createElement("div");
+      el.className = "f";
+      el.style.width = "100%";
+      el.innerHTML = `<span style="white-space:nowrap">${f.label}</span>
+        <input type="text" data-key="${f.key}" placeholder="${f.placeholder || ""}"
+               style="flex:1;height:34px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;font-size:12.5px;outline:none">`;
+      box.appendChild(el);
+      el.querySelector("input").addEventListener("input", updateGo);
+    } else if (f.type === "number") {
+      const el = document.createElement("label");
+      el.className = "f";
+      el.innerHTML = `${f.label}
+        <input type="number" data-key="${f.key}" value="${f.default ?? ""}" step="0.5" min="0"
+               style="width:72px;height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12.5px">`;
+      box.appendChild(el);
+    } else if (f.type === "file") {
+      const el = document.createElement("div");
+      el.className = "f";
+      el.innerHTML = `<button class="btn ghost" data-file="${f.key}">＋ ${f.label}</button>
+                      <span data-name="${f.key}" style="color:var(--green)"></span>
+                      <input type="file" data-input="${f.key}" accept="${f.accept || "*"}" hidden>`;
+      box.appendChild(el);
+      const btn = el.querySelector("[data-file]");
+      const input = el.querySelector("[data-input]");
+      btn.addEventListener("click", () => input.click());
+      input.addEventListener("change", () => {
+        const file = input.files[0];
+        if (!file) return;
+        extraFiles[f.key] = file;
+        el.querySelector("[data-name]").textContent = "已选：" + file.name;
+      });
+    }
+  });
+}
+
+function updateGo() {
+  const inp = current?.input || { type: "none" };
+  let ok = true;
+  if (inp.type === "file") {
+    const textFilled = Array.from(document.querySelectorAll("#fields [data-key]"))
+      .some(el => el.type === "text" && el.value.trim());
+    ok = !!pickedFile || textFilled;
+  }
+  $("#go").disabled = !ok;
+}
+
+$("#reset").addEventListener("click", () => selectModule(current.id));
+
+$("#go").addEventListener("click", async () => {
+  if (!current) return;
+  const inp = current.input || { type: "none" };
+  $("#err").classList.remove("show");
+
+  const fd = new FormData();
+  if (inp.type === "file" && pickedFile) {
+    fd.append(inp.key || "file", pickedFile);
+  } else if (inp.type === "text") {
+    fd.append("text", $("#textInput")?.value || "");
+  }
+  document.querySelectorAll("#fields [data-key]").forEach(el => {
+    const v = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
+    if (v !== "" && v !== null) fd.append(el.dataset.key, v);
+  });
+  Object.entries(extraFiles).forEach(([k, f]) => fd.append(k, f));
+
+  setBusy(true, "正在运行…");
+  try {
+    const r = await fetch(`/api/modules/${current.id}/run`, { method: "POST", body: fd });
+    const j = await r.json();
+    if (!j.ok) { showErr(j.error || "运行失败"); return; }
+    showResult(j);
+  } catch (e) {
+    showErr("请求失败：" + e.message);
+  } finally {
+    setBusy(false);
+  }
+});
+
+function setBusy(on, text) {
+  $("#status").classList.toggle("show", on);
+  if (text) $("#statusText").textContent = text;
+  $("#go").disabled = on || !pickedFile && current?.input?.type === "file";
+}
+
+function showErr(msg) {
+  const el = $("#err");
+  el.textContent = msg;
+  el.classList.add("show");
+}
+
+function showResult(j) {
+  $("#arts").innerHTML = (j.artifacts || []).map(a =>
+    `<span class="art">✓ 已产出：${a.name}（可被其它模块引用）</span>`).join("");
+
+  $("#result").innerHTML = j.html || "";
+  $("#resultCard").style.display = "block";
+  $("#empty").style.display = "none";
+
+  const meta = document.createElement("div");
+  meta.className = "rp-foot";
+  meta.textContent = `耗时 ${j.elapsed_ms} ms`;
+  $("#result").appendChild(meta);
+}
+
+// ---------- 模型配置 ----------
+const cfgMask = $("#cfgMask");
+
+async function refreshCfgDot() {
+  try {
+    const j = await (await fetch("/api/settings")).json();
+    const s = j.settings || {};
+    $("#cfgDot").classList.toggle("ok", !!s.configured);
+    $("#cfgDot").title = s.configured ? "模型已配置" : "未配置多模态模型";
+  } catch (e) { /* 忽略 */ }
+}
+
+async function openCfg() {
+  cfgMask.classList.add("show");
+  $("#cfgTest").className = "testOut";
+  const j = await (await fetch("/api/settings")).json();
+  const s = j.settings || {};
+  $("#cfgBase").value = s.base_url || "";
+  $("#cfgModel").value = s.model || "";
+  $("#cfgKey").value = "";
+  $("#cfgKey").placeholder = s.has_key
+    ? `已保存 ${s.api_key_masked}，留空表示不修改`
+    : "粘贴你的 API Key";
+}
+
+function collectCfg() {
+  return {
+    base_url: $("#cfgBase").value.trim(),
+    model: $("#cfgModel").value.trim(),
+    api_key: $("#cfgKey").value.trim(),
+  };
+}
+
+$("#cfgBtn").addEventListener("click", openCfg);
+$("#cfgClose").addEventListener("click", () => cfgMask.classList.remove("show"));
+cfgMask.addEventListener("click", e => { if (e.target === cfgMask) cfgMask.classList.remove("show"); });
+
+$("#cfgTestBtn").addEventListener("click", async () => {
+  const out = $("#cfgTest");
+  out.className = "testOut show";
+  out.textContent = "测试中，最多等 20 秒…";
+  try {
+    const j = await (await fetch("/api/settings/test", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectCfg())
+    })).json();
+    const r = j.result || {};
+    out.className = "testOut show " + (r.ok ? "ok" : "bad");
+    out.textContent = (r.ok ? "✅ " : "❌ ") + (r.msg || "") +
+      (r.latency_ms ? `（${r.latency_ms}ms）` : "");
+  } catch (e) {
+    out.className = "testOut show bad";
+    out.textContent = "请求失败：" + e.message;
+  }
+});
+
+$("#cfgSave").addEventListener("click", async () => {
+  try {
+    const j = await (await fetch("/api/settings", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectCfg())
+    })).json();
+    if (!j.ok) { alert(j.error || "保存失败"); return; }
+    cfgMask.classList.remove("show");
+    refreshCfgDot();
+  } catch (e) {
+    alert("保存失败：" + e.message);
+  }
+});
+
+refreshCfgDot();
+
+// ---------- 智能助手 ----------
+const chatMask = $("#chatMask");
+const msgsEl = $("#msgs");
+let chatHistory = [];
+
+function addMsg(cls, text) {
+  const d = document.createElement("div");
+  d.className = "m " + cls;
+  d.textContent = text;
+  msgsEl.appendChild(d);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  return d;
+}
+
+$("#chatBtn").addEventListener("click", () => {
+  chatMask.classList.add("show");
+  if (!msgsEl.children.length) {
+    addMsg("bot", "你好。我可以：\n· 查你导出的蝉妈妈榜单（按品类 + 最近天数）\n· 对本地视频抽帧并拆解爆款结构\n\n试试说：「分析一下这个视频的爆款结构」");
+  }
+  setTimeout(() => $("#chatInput").focus(), 80);
+});
+$("#chatClose").addEventListener("click", () => chatMask.classList.remove("show"));
+chatMask.addEventListener("click", e => { if (e.target === chatMask) chatMask.classList.remove("show"); });
+
+async function sendChat() {
+  const text = $("#chatInput").value.trim();
+  if (!text) return;
+  $("#chatInput").value = "";
+  addMsg("user", text);
+  chatHistory.push({ role: "user", content: text });
+
+  const thinking = addMsg("bot", "思考中…");
+  $("#chatSend").disabled = true;
+
+  try {
+    const j = await (await fetch("/api/agent/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, history: chatHistory.slice(-6) })
+    })).json();
+
+    thinking.remove();
+    if (!j.ok) { addMsg("bot", "出错了：" + (j.error || "未知错误")); return; }
+
+    (j.trace || []).forEach(tr => {
+      addMsg("trace", `调用 ${tr.tool}  ${JSON.stringify(tr.args)}  →  ${tr.brief}`);
+    });
+    addMsg("bot", j.reply || "（没有回复）");
+    chatHistory.push({ role: "assistant", content: j.reply || "" });
+
+    // 拆解报告：直接渲染到主区域，让你看得见结构
+    if (j.html) {
+      chatMask.classList.remove("show");
+      $("#result").innerHTML = j.html;
+      $("#resultCard").style.display = "block";
+      $("#resultPanel") && ($("#resultPanel").style.display = "block");
+      $("#resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      // 抓取后刷新「已抓取的视频」列表，让剩下的条目看得见
+      if ((j.trace || []).some(t => t.tool === "analyze_keyword")) loadMedia();
+    }
+  } catch (e) {
+    thinking.remove();
+    addMsg("bot", "请求失败：" + e.message);
+  } finally {
+    $("#chatSend").disabled = false;
+  }
+}
+
+$("#chatSend").addEventListener("click", sendChat);
+$("#chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+// ---------- 首页快捷指令 ----------
+function quickGo() {
+  const text = $("#quickInput").value.trim();
+  if (!text) return;
+  $("#quickInput").value = "";
+  $("#chatBtn").click();                 // 打开助手弹窗（顺带初始化）
+  setTimeout(() => {
+    $("#chatInput").value = text;
+    sendChat();
+  }, 60);
+}
+$("#quickGo").addEventListener("click", quickGo);
+$("#quickInput").addEventListener("keydown", e => { if (e.key === "Enter") quickGo(); });
+
+// 例子：点一下直接发
+document.querySelectorAll("#examples .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $("#quickInput").value = btn.dataset.ex;
+    quickGo();
+  });
+});
+
+// ---------- 已抓取视频：点一条用模块拆解 ----------
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+async function loadMedia() {
+  try {
+    const j = await (await fetch("/api/media/list")).json();
+    const box = $("#mediaList");
+    if (!j.ok || !(j.items || []).length) { $("#mediaCard").style.display = "none"; return; }
+    $("#mediaCard").style.display = "block";
+    $("#mediaCount").textContent = "（共 " + j.count + " 条）";
+    box.innerHTML = j.items.map(it => `
+      <div class="mrow">
+        <span class="mtitle" title="${esc(it.title)}">${esc(it.title)}</span>
+        <span class="mdigg">赞 ${it.digg || 0}</span>
+        <span class="msize">评 ${it.comment || 0}</span>
+        <span class="msize">${it.keyword ? esc(it.keyword) + " · " : ""}${it.has_video ? (it.size_mb || "?") + "MB" : "未下载"}</span>
+        <button class="btn primary" style="height:28px;padding:0 12px;font-size:12px" data-id="${it.id}">拆解</button>
+      </div>`).join("");
+
+    box.querySelectorAll("[data-id]").forEach(btn => {
+      btn.addEventListener("click", () => analyzeMedia(btn.dataset.id, btn));
+    });
+  } catch (e) { /* 忽略 */ }
+}
+
+async function analyzeMedia(id, btn) {
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "拆解中…";
+  try {
+    const j = await (await fetch("/api/media/analyze", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, frame_interval: 3 })
+    })).json();
+    if (!j.ok) { alert(j.error || "拆解失败"); return; }
+    $("#result").innerHTML = j.html;
+    $("#resultCard").style.display = "block";
+    $("#resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    alert("请求失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+$("#mediaRefresh").addEventListener("click", loadMedia);
+loadMedia();
+
+// 清除 / 恢复 列表
+$("#mediaClear").addEventListener("click", async () => {
+  if (!confirm("只隐藏列表，不删除视频文件。确定吗？")) return;
+  await fetch("/api/media/clear", { method: "POST" });
+  $("#mediaUnhide").style.display = "inline-block";
+  loadMedia();
+});
+
+$("#mediaUnhide").addEventListener("click", async () => {
+  await fetch("/api/media/unhide", { method: "POST" });
+  $("#mediaUnhide").style.display = "none";
+  loadMedia();
+});
+
+// 历史记录
+async function loadHistory() {
+  try {
+    const j = await (await fetch("/api/history")).json();
+    const box = $("#histList");
+    if (!j.ok || !(j.items || []).length) { $("#histCard").style.display = "none"; return; }
+    $("#histCard").style.display = "block";
+    box.innerHTML = j.items.map(it => `
+      <div class="mrow">
+        <span class="msize" style="width:120px">${esc(it.at || "")}</span>
+        <span class="mtitle" title="${esc(it.file || "")}">${esc(it.file || it.id || "")}</span>
+        <span class="mdigg">${it.score} 分 ${esc(it.grade || "")}</span>
+        <span class="msize">${it.duration || "?"}s / ${it.frames || "?"}帧</span>
+      </div>`).join("");
+  } catch (e) { /* 忽略 */ }
+}
+
+$("#histClear").addEventListener("click", async () => {
+  if (!confirm("清空全部拆解历史？")) return;
+  await fetch("/api/history/clear", { method: "POST" });
+  loadHistory();
+});
+
+loadHistory();
+
+// ---------- 抖音登录 ----------
+async function refreshDy() {
+  try {
+    const j = await (await fetch("/api/douyin/status")).json();
+    const s = j.status || {};
+    if (s.has_state) {
+      $("#dyBtn").textContent = "✅ 抖音已登录";
+      $("#dyBtn").style.color = "var(--green)";
+      $("#dyBtn").style.borderColor = "#c9efe0";
+    }
+  } catch (e) { /* 忽略 */ }
+}
+
+$("#dyBtn").addEventListener("click", async () => {
+  const tip = $("#importTip");
+  tip.textContent = "正在启动浏览器，请稍候…";
+  try {
+    const j = await (await fetch("/api/douyin/login", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}"
+    })).json();
+    if (!j.ok) { tip.textContent = "启动失败：" + (j.error || ""); return; }
+    tip.textContent = "浏览器已打开，请用抖音 App 扫码登录（2 分钟内有效）";
+
+    let n = 0;
+    const timer = setInterval(async () => {
+      n += 1;
+      try {
+        const s = (await (await fetch("/api/douyin/status")).json()).status || {};
+        tip.textContent = "抖音：" + (s.message || "等待中");
+        if (s.has_state) {
+          clearInterval(timer);
+          tip.textContent = "抖音登录成功，现在可以直接问「猫粮爆款视频为什么爆」";
+          $("#dyBtn").textContent = "✅ 抖音已登录";
+          $("#dyBtn").style.color = "var(--green)";
+        }
+      } catch (e) { /* 忽略 */ }
+      if (n > 60) clearInterval(timer);
+    }, 3000);
+  } catch (e) {
+    tip.textContent = "启动失败：" + e.message;
+  }
+});
+
+refreshDy();
+
+// ---------- 导入榜单文件 ----------
+$("#importBtn").addEventListener("click", () => $("#importFile").click());
+$("#importFile").addEventListener("change", async () => {
+  const f = $("#importFile").files[0];
+  if (!f) return;
+  const tip = $("#importTip");
+  tip.textContent = "正在导入 " + f.name + " …";
+  const fd = new FormData();
+  fd.append("file", f);
+  try {
+    const j = await (await fetch("/api/import", { method: "POST", body: fd })).json();
+    if (!j.ok) { tip.textContent = "导入失败：" + (j.error || ""); return; }
+    tip.textContent = `已导入 ${j.saved}：${j.status.rows} 行数据。现在可以问「猫粮爆款」了。`;
+  } catch (e) {
+    tip.textContent = "导入失败：" + e.message;
+  } finally {
+    $("#importFile").value = "";
+  }
+});
+</script>
+</body>
+</html>

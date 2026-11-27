@@ -1,0 +1,14 @@
+{
+  "module": "video_frame",
+  "owner": "待填",
+  "version": "1.0",
+  "contract_version": "v1.0",
+  "tools": ["video_frames", "video_report"],
+  "deps": ["httpx", "pillow", "imageio-ffmpeg"],
+  "shared_hash": "unknown",
+  "core_touched": false,
+  "selftest": {
+    "mock": "PASS",
+    "real": "SKIPPED:browser_unavailable"
+  }
+}

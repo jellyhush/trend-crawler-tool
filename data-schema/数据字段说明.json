@@ -1,0 +1,39 @@
+{
+  "视频元数据": {
+    "aweme_id": "视频唯一 ID，19 位数字",
+    "desc": "视频文案 / 标题",
+    "liked_count": "点赞数",
+    "comment_count": "评论数",
+    "collected_count": "收藏数",
+    "share_count": "转发数",
+    "nickname": "作者昵称",
+    "aweme_url": "视频链接",
+    "create_time": "发布时间（Unix 秒）",
+    "source_keyword": "该条数据由哪个搜索词抓到"
+  },
+  "拆解结果": {
+    "video": {
+      "duration": "时长（秒）",
+      "duration_text": "mm:ss",
+      "file": "文件名"
+    },
+    "shots": "分镜列表：[{idx, start, end, start_text, end_text, keyframe}]",
+    "captions": "画面理解结果：[{shot_idx, scene}]",
+    "ocr": "画面文字识别结果：[{shot_idx, text}]",
+    "segments": "结构分段：[{id, type, type_cn, start, end, duration, text}]",
+    "structure": {
+      "score": "{total, grade, breakdown[]}",
+      "template_name": "命中模板，如「钩子 · 证据 · 催单」",
+      "why_viral": "为什么爆（带时间戳的证据）",
+      "reusable": "可复用拍摄脚本"
+    }
+  },
+  "六段结构": {
+    "hook": "钩子",
+    "pain": "痛点",
+    "sellpoint": "卖点",
+    "proof": "证据",
+    "offer": "机制",
+    "cta": "催单"
+  }
+}

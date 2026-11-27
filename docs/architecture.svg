@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700">
+<style>
+  .t{font-family:"Microsoft YaHei",sans-serif}
+  .h{font-size:27px;font-weight:700;fill:#161823}
+  .sub{font-size:14px;fill:#6b7280}
+  .bt{font-size:18px;font-weight:700;fill:#fff}
+  .cap{font-size:13px;fill:#4b5563}
+  .path{font-size:12px;fill:#98a2b3}
+  .note{font-size:13px;fill:#6b7280}
+</style>
+<rect width="1240" height="700" fill="#fff"/>
+<text class="t h" x="36" y="46">爆款结构工作台 · 系统架构</text>
+<text class="t sub" x="36" y="74">自研 Python 单体应用 · 界面 / 网关 / 模块 / 抓取适配分层</text>
+
+<!-- ① 界面 -->
+<rect x="60" y="150" width="240" height="66" rx="12" fill="#fe2c55"/>
+<text class="t bt" x="180" y="191" text-anchor="middle">① 浏览器界面</text>
+<text class="t cap" x="60" y="240">粘贴链接 / 品类词 / 点列表</text>
+<text class="t path" x="60" y="260">gateway/shell.html</text>
+
+<!-- ② 网关 -->
+<rect x="380" y="150" width="320" height="66" rx="12" fill="#2f6bff"/>
+<text class="t bt" x="540" y="191" text-anchor="middle">② 网关 HTTP 服务</text>
+<text class="t cap" x="380" y="240">路由 · 参数校验 · 报告渲染</text>
+<text class="t path" x="380" y="260">gateway/server.py</text>
+
+<!-- ③-1 模块1 -->
+<rect x="800" y="90" width="380" height="62" rx="12" fill="#0aa06e"/>
+<text class="t bt" x="990" y="129" text-anchor="middle">③-1 模块 1 · 结构拆解</text>
+<text class="t cap" x="800" y="176">抽帧 → 画面理解 → 六段归类 → 评分</text>
+
+<!-- ③-2 抓取 -->
+<rect x="800" y="220" width="380" height="62" rx="12" fill="#8b5cf6"/>
+<text class="t bt" x="990" y="259" text-anchor="middle">③-2 抓取适配</text>
+<text class="t cap" x="800" y="306">MediaCrawler · yt-dlp 链接下载</text>
+
+<!-- ③-3 榜单 -->
+<rect x="800" y="350" width="380" height="62" rx="12" fill="#ff8a3d"/>
+<text class="t bt" x="990" y="389" text-anchor="middle">③-3 榜单导入</text>
+<text class="t cap" x="800" y="436">csv / xlsx / json → 本地榜单库</text>
+
+<!-- ④ 模型 -->
+<rect x="800" y="480" width="380" height="62" rx="12" fill="#161823"/>
+<text class="t bt" x="990" y="519" text-anchor="middle">④ 多模态模型</text>
+<text class="t cap" x="800" y="566">qwen3-vl-plus（OpenAI 兼容接口）</text>
+
+<!-- ⑤ 报告 -->
+<rect x="380" y="480" width="320" height="62" rx="12" fill="#0aa06e"/>
+<text class="t bt" x="540" y="519" text-anchor="middle">⑤ 报告渲染</text>
+<text class="t cap" x="380" y="566">时间轴 · 分镜表 · 逐帧截图 · 评分依据</text>
+
+<defs>
+  <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#8a8f99"/>
+  </marker>
+</defs>
+<g stroke="#8a8f99" stroke-width="2" fill="none" marker-end="url(#a)">
+  <path d="M300,183 L380,183"/>
+  <path d="M700,170 L750,170 L750,121 L800,121"/>
+  <path d="M700,190 L770,190 L770,251 L800,251"/>
+  <path d="M700,206 L790,206 L790,381 L800,381"/>
+  <path d="M1180,251 L1214,251 L1214,511 L1180,511"/>
+  <path d="M800,511 L700,511"/>
+  <path d="M380,511 L340,511 L340,183 L300,183"/>
+</g>
+
+<text class="t note" x="36" y="626">数据流向：界面发起 → 网关编排 → 模块执行（抽帧 / 理解 / 评分）→ 报告回传界面</text>
+<text class="t note" x="36" y="650">抓取与导入只负责「把视频与数据弄进来」，拆解始终由模块 1 完成</text>
+<text class="t note" x="36" y="674">所有分析在本机完成；原始视频不外传，报告中不包含原视频文件</text>
+</svg>

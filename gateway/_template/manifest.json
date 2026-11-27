@@ -1,0 +1,26 @@
+{
+  "id": "my_module",
+  "module_no": 20,
+  "name": "【模板】新模块",
+  "group": "核心能力组",
+  "icon": "🧩",
+  "desc": "一句话说清这个模块干什么，会显示在右侧标题下面",
+  "status": "ready",
+  "owner": "你的名字",
+  "handler": "modules._template.plugin:handle",
+
+  "input": {
+    "type": "file",
+    "key": "file",
+    "accept": "*",
+    "hint": "支持的文件格式说明",
+    "fields": [
+      { "key": "debug", "label": "调试模式", "type": "checkbox", "default": false }
+    ]
+  },
+
+  "produces": [
+    { "key": "my_output", "name": "我的产物" }
+  ],
+  "consumes": []
+}

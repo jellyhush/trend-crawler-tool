@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="520" viewBox="0 0 1240 520">
+<style>
+  .t{font-family:"Microsoft YaHei",sans-serif}
+  .h{font-size:27px;font-weight:700;fill:#161823}
+  .sub{font-size:14px;fill:#6b7280}
+  .bt{font-size:18px;font-weight:700;fill:#fff}
+  .cap{font-size:12.5px;fill:#4b5563}
+  .note{font-size:14px;fill:#4b5563}
+  .sec{font-size:18px;font-weight:700;fill:#161823}
+</style>
+<rect width="1240" height="520" fill="#fff"/>
+<text class="t h" x="36" y="46">模块 1 · 拆解流程</text>
+<text class="t sub" x="36" y="74">一条视频进来 → 一份可执行的结构报告出去</text>
+
+<defs>
+  <marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#8a8f99"/>
+  </marker>
+</defs>
+
+<!-- 一列 7 个步骤 -->
+<g>
+  <rect x="36" y="120" width="150" height="76" rx="12" fill="#fe2c55"/>
+  <text class="t bt" x="111" y="165" text-anchor="middle">输入</text>
+  <text class="t cap" x="36" y="218">上传 / 链接 / ID</text>
+  <text class="t cap" x="36" y="236">关键词</text>
+
+  <rect x="204" y="120" width="150" height="76" rx="12" fill="#2f6bff"/>
+  <text class="t bt" x="279" y="165" text-anchor="middle">探测</text>
+  <text class="t cap" x="204" y="218">时长 / 编码</text>
+  <text class="t cap" x="204" y="236">分辨率</text>
+
+  <rect x="372" y="120" width="150" height="76" rx="12" fill="#2f6bff"/>
+  <text class="t bt" x="447" y="165" text-anchor="middle">抽帧</text>
+  <text class="t cap" x="372" y="218">每 N 秒一帧</text>
+  <text class="t cap" x="372" y="236">默认 3 秒</text>
+
+  <rect x="540" y="120" width="150" height="76" rx="12" fill="#8b5cf6"/>
+  <text class="t bt" x="615" y="165" text-anchor="middle">理解</text>
+  <text class="t cap" x="540" y="218">画面描述</text>
+  <text class="t cap" x="540" y="236">画面文字 OCR</text>
+
+  <rect x="708" y="120" width="150" height="76" rx="12" fill="#8b5cf6"/>
+  <text class="t bt" x="783" y="165" text-anchor="middle">分段</text>
+  <text class="t cap" x="708" y="218">对齐时间轴</text>
+  <text class="t cap" x="708" y="236">六段归类</text>
+
+  <rect x="876" y="120" width="150" height="76" rx="12" fill="#ff8a3d"/>
+  <text class="t bt" x="951" y="165" text-anchor="middle">评分</text>
+  <text class="t cap" x="876" y="218">维度加权</text>
+  <text class="t cap" x="876" y="236">给出扣分原因</text>
+
+  <rect x="1044" y="120" width="150" height="76" rx="12" fill="#0aa06e"/>
+  <text class="t bt" x="1119" y="165" text-anchor="middle">报告</text>
+  <text class="t cap" x="1044" y="218">时间轴 / 分镜</text>
+  <text class="t cap" x="1044" y="236">截图 / 脚本</text>
+</g>
+
+<g stroke="#8a8f99" stroke-width="2" fill="none" marker-end="url(#b)">
+  <path d="M186,158 L204,158"/>
+  <path d="M354,158 L372,158"/>
+  <path d="M522,158 L540,158"/>
+  <path d="M690,158 L708,158"/>
+  <path d="M858,158 L876,158"/>
+  <path d="M1026,158 L1044,158"/>
+</g>
+
+<text class="t sec" x="36" y="310">关键设计</text>
+<text class="t note" x="36" y="342">· 抽帧间隔可调：3 秒最准，8 秒快一倍；超长视频自动降帧</text>
+<text class="t note" x="36" y="370">· 三路信号对齐：画面描述、画面文字、台词，统一挂到同一时间轴</text>
+<text class="t note" x="36" y="398">· 六段结构固定：钩子 / 痛点 / 卖点 / 证据 / 机制 / 催单，便于横向对比</text>
+<text class="t note" x="36" y="426">· 评分可解释：每个维度都写「得几分 + 为什么」，不是黑盒数字</text>
+<text class="t note" x="36" y="454">· 失败可说人话：抓不到就说明原因与替代路径，不编造结论</text>
+</svg>

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pylibs/
+
+# 环境与密钥
+.env
+*.local.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 日志与临时产物
+*.log
+logs/
+data/cache/
+tmp/
+dist/
+build/
+
+# 第三方（自行下载，不随仓库分发）
+third_party/

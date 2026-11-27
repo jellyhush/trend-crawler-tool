@@ -1,0 +1,28 @@
+{
+  "id": "video_deconstruct",
+  "module_no": 1,
+  "name": "视频爆款结构拆解",
+  "group": "核心能力组",
+  "icon": "🎬",
+  "desc": "上传视频，逐帧拆出钩子 / 痛点 / 卖点 / 证据 / 机制 / 催单六段结构，并给出可复用脚本",
+  "status": "ready",
+  "owner": "",
+  "handler": "modules.module_1_video_deconstruct.plugin:handle",
+  "input": {
+    "type": "file",
+    "key": "video",
+    "accept": "video/*",
+    "hint": "支持 mp4 / mov / mkv 等，建议 3 分钟以内；也可以直接粘贴视频链接",
+    "fields": [
+      { "key": "video_url", "label": "或粘贴视频链接（抖音 / 蝉妈妈复制）", "type": "text", "placeholder": "https://v.douyin.com/xxxx" },
+      { "key": "frame_interval", "label": "抽帧间隔（秒，0=按镜头切）", "type": "number", "default": 3 },
+      { "key": "enable_vision", "label": "画面理解（需配置多模态模型）", "type": "checkbox", "default": true },
+      { "key": "enable_ocr", "label": "识别画面文字（RapidOCR，花字/字幕）", "type": "checkbox", "default": true },
+      { "key": "subtitle", "label": "附带字幕 .srt（可选，判定更准）", "type": "file", "accept": ".srt,.json,.txt", "optional": true }
+    ]
+  },
+  "produces": [
+    { "key": "structure", "name": "结构表", "desc": "六段结构 + 标签 + 评分 + 可复用脚本，可供模块 8 生成剪辑时间线" }
+  ],
+  "consumes": []
+}

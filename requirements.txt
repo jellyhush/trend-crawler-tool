@@ -1,0 +1,16 @@
+# 爆款结构工作台 · 依赖清单
+# Python 3.12
+
+# —— 核心（必装）——
+imageio-ffmpeg>=0.5.1      # 自带 ffmpeg 二进制，用于抽帧
+openai>=1.30.0             # 调用多模态模型（OpenAI 兼容接口）
+httpx>=0.27                # 访问抖音接口 / 短链解析
+
+# —— 功能增强（按需）——
+rapidocr-onnxruntime>=1.3.0  # 画面文字识别（花字 / 字幕）
+openpyxl>=3.1.2              # 导入 Excel 榜单表
+playwright>=1.40             # 网页扫码登录、浏览器抓取
+yt-dlp>=2024.1               # 链接下载视频
+
+# —— 自动抓取（可选，需额外解压 MediaCrawler 到 third_party/）——
+# 见 README「五、可选：开启自动抓取」

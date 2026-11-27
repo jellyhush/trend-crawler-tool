@@ -1,0 +1,18 @@
+{
+  "frames": [
+    "f00.jpg",
+    "f01.jpg",
+    "f02.jpg",
+    "f03.jpg",
+    "f04.jpg",
+    "f05.jpg",
+    "f06.jpg",
+    "f07.jpg",
+    "f08.jpg"
+  ],
+  "grid_image": "grid.jpg",
+  "duration_s": 27.0,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0
+}
